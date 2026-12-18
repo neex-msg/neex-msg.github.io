@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neex Messenger</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Экран входа и регистрации -->
+    <div id="auth-screen" class="auth-container">
+        <div class="auth-box">
+            <h1>Neex</h1>
+            <div class="auth-tabs">
+                <button id="tab-login" class="active" onclick="switchTab('login')">Вход</button>
+                <button id="tab-register" onclick="switchTab('register')">Регистрация</button>
+            </div>
+            <input type="text" id="auth-username" placeholder="Логин (никнейм)">
+            <input type="password" id="auth-password" placeholder="Пароль">
+            <button id="auth-submit" onclick="handleAuth()">Войти</button>
+            <p id="auth-error" class="error-text"></p>
+        </div>
+    </div>
+
+    <!-- Основной интерфейс мессенджера -->
+    <div id="app-screen" class="app-container hidden">
+        <!-- Левая панель: профиль, баланс и список чатов -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="user-info">
+                    <span id="current-user-name">User</span>
+                    <span class="gems-badge">💎 <span id="user-gems">100</span></span>
+                </div>
+                <button class="logout-btn" onclick="logout()">Выйти</button>
+            </div>
+            <div class="search-box">
+                <input type="text" id="search-user" placeholder="Поиск пользователей..." onkeyup="filterUsers()">
+            </div>
+            <div id="users-list" class="users-list">
+                <!-- Список пользователей загружается из Firebase -->
+            </div>
+        </div>
+
+        <!-- Правая панель: окно чата -->
+        <div class="chat-area">
+            <div id="no-chat" class="no-chat">
+                Выберите чат слева, чтобы начать общение
+            </div>
+
+            <div id="active-chat" class="active-chat hidden">
+                <div class="chat-header">
+                    <span id="chat-with-name">Собеседник</span>
+                    <button class="gift-btn" onclick="toggleGiftModal()">🎁 Подарок</button>
+                </div>
+
+                <div id="messages-box" class="messages-box">
+                    <!-- Сообщения -->
+                </div>
+
+                <div class="chat-input-area">
+                    <input type="text" id="message-input" placeholder="Написать сообщение..." onkeypress="handleEnter(event)">
+                    <button onclick="sendMessage()">➤</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно подарков -->
+    <div id="gift-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Отправить подарок</h3>
+            <div class="gifts-grid">
+                <div class="gift-item" onclick="sendGift('🧸 Мишка', 15)">
+                    <span class="gift-icon">🧸</span>
+                    <span>Мишка</span>
+                    <span class="gift-price">💎 15</span>
+                </div>
+                <div class="gift-item" onclick="sendGift('🌹 Роза', 25)">
+                    <span class="gift-icon">🌹</span>
+                    <span>Роза</span>
+                    <span class="gift-price">💎 25</span>
+                </div>
+                <div class="gift-item" onclick="sendGift('🚀 Ракета', 50)">
+                    <span class="gift-icon">🚀</span>
+                    <span>Ракета</span>
+                    <span class="gift-price">💎 50</span>
+                </div>
+                <div class="gift-item" onclick="sendGift('👑 Корона', 100)">
+                    <span class="gift-icon">👑</span>
+                    <span>Корона</span>
+                    <span class="gift-price">💎 100</span>
+                </div>
+            </div>
+            <button class="close-modal" onclick="toggleGiftModal()">Закрыть</button>
+        </div>
+    </div>
+
+    <!-- Подключение Firebase SDK -->
+    <script src="https://gstatic.com"></script>
+    <script src="https://gstatic.com"></script>
+    <script src="script.js"></script>
+</body>
+</html>
